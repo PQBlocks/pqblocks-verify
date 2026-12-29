@@ -28,16 +28,19 @@ fn nist(name: &str, a: Algorithm) {
     for v in NIST.iter().filter(|v| v["parameterSet"] == name) {
         let id = v["tcId"].as_u64().unwrap();
         assert!(ids.insert(id));
+        let start = std::time::Instant::now();
         let got = raw(v, a).verify(
             &bytes(&v["message"]),
             &bytes(&v["context"]),
             &bytes(&v["signature"]),
         );
+        let elapsed = start.elapsed().as_nanos();
         let expected = if v["testPassed"].as_bool().unwrap() {
             Ok(())
         } else {
             Err(Error::InvalidSignature)
         };
+        println!("case,NIST/{name}/{id},{expected:?},{got:?},{elapsed}");
         assert_eq!(got, expected, "tcId {id}");
         valid += usize::from(got.is_ok());
     }
@@ -57,7 +60,9 @@ fn dual(name: &str, a: Algorithm) {
             .map(bytes)
             .collect();
         let refs: Vec<_> = signatures.iter().map(Vec::as_slice).collect();
+        let start = std::time::Instant::now();
         let got = policy(v, a, body.len()).unwrap().verify(&body, &refs);
+        let elapsed = start.elapsed().as_nanos();
         let expected = if v["expected"].as_bool().unwrap() {
             None
         } else if matches!(
@@ -68,7 +73,10 @@ fn dual(name: &str, a: Algorithm) {
         } else {
             Some(Error::InvalidSignature)
         };
-        assert_eq!(got.as_ref().err().copied(), expected, "{id}");
+        let actual = got.as_ref().map(|_| ()).map_err(|&e| e);
+        let expected = expected.map_or(Ok(()), Err);
+        println!("case,JS/{id},{expected:?},{actual:?},{elapsed}");
+        assert_eq!(actual, expected, "{id}");
         if let Ok(verified) = got {
             assert!(std::ptr::eq(verified.payload(), body.as_slice()));
             valid += 1;

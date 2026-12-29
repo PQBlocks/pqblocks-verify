@@ -1,5 +1,9 @@
 # PQBlocks Verify
 
+![Status](https://img.shields.io/badge/status-developer%20preview-475569) ![License](https://img.shields.io/badge/license-Apache--2.0-475569)
+
+Maintained by [PQBlocks](https://pqblocks.org/).
+
 A Rust library for clients that verify raw ML-DSA signatures or require **both Ed25519 and ML-DSA** on the same release. Import trusted keys once. On success, the release API returns a borrow of the exact bytes it checked.
 
 Developer preview 0.1.0 · Apache-2.0 · Tested on Linux x86-64 with Rust 1.97.1
@@ -23,6 +27,16 @@ cargo run --locked --example release
 ```
 
 The [raw example](examples/raw.rs) accepts a NIST message and rejects a one-byte change. The [release example](examples/release.rs) accepts signatures from Node WebCrypto in reversed order, then rejects the same payload with one signature missing.
+
+## API reference
+
+| Entry point | Contract |
+| --- | --- |
+| `PublicKey::new` | Import a trusted raw key for one ML-DSA parameter set. |
+| `PublicKey::verify` | Check a message, context and raw signature. Success returns `Ok(())`. |
+| `ReleasePolicy::new` | Configure both trusted public keys, the expected media type and a payload byte limit. |
+| `ReleasePolicy::verify` | Require exactly two signatures in either order over the same DSSEv1 frame. |
+| `VerifiedArtifact::payload` | Borrow the authenticated bytes for application checks. |
 
 ## Verify a release
 

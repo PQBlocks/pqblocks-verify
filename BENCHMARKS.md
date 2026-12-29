@@ -53,3 +53,14 @@ The [harness](benches/verify.rs) signs outside the timer. Each method sees the s
 At 4,096 bytes for ML-DSA-65, reusing the policy reduced median time compared with importing on every call in both runs. Direct cached verification was faster in the pinned repeat. The long tails and between-run shifts limit comparisons. These measurements say little about other CPUs, network latency, concurrent throughput or malformed traffic.
 
 Reproduce with the commands in [Testing](TESTING.md). Retain the CSV to inspect individual observations.
+
+## Process memory
+
+On the same Linux x86-64 toolchain, three separate optimized runs of each example on 30 December 2026 IST recorded the following peak resident set sizes.
+
+| Example | Run 1 (KiB) | Run 2 (KiB) | Run 3 (KiB) |
+| --- | ---: | ---: | ---: |
+| Raw message | 4196 | 4360 | 4404 |
+| Dual release | 3552 | 3656 | 3568 |
+
+These observations used the original 0.1.0 preview build. The example and library sources were unchanged for the documentation revision. Each observation includes process startup, fixture parsing, both decisions and console output. This is whole-process memory. It cannot isolate bytes allocated per verification. To repeat on Linux, run `cargo build --locked --release --examples`, then measure each binary separately three times with GNU `/usr/bin/time -f %M target/release/examples/raw` and `/usr/bin/time -f %M target/release/examples/release`. Host and allocator differences affect resident memory.

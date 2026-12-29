@@ -12,3 +12,5 @@ Each row applies separately to ML-DSA-44, ML-DSA-65 and ML-DSA-87. Across all se
 LLVM coverage for src/lib.rs measured 108 of 108 instrumented lines, 11 of 11 functions and 173 of 179 regions. Branch coverage was unavailable. Dependencies were outside this measurement. Both examples, formatting, Clippy, rustdoc and cargo-deny checks succeeded locally. Advisory results can change.
 
 See [evidence](EVIDENCE.md), [reproduction steps](TESTING.md) and [trust boundaries](SECURITY_NOTES.md). This sample cannot establish correctness for every input, compliance, audit status or cross-platform compatibility.
+
+The 30 December 2026 preview revision adds per-case output and contributor documentation. Verification code and corpus bytes are unchanged. See [Testing](TESTING.md) for the command, individual case identifiers and timing scope.

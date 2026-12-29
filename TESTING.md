@@ -29,3 +29,7 @@ exe=$(find "$work/build/debug/deps" -type f -executable -name 'verification-*' |
 ```
 
 Use the [NIST extraction notes](tests/nist/NOTICE.md) and [JavaScript generation instructions](tests/interop/README.md) to check provenance. Fresh randomized signatures can differ. Compare expected decisions and error categories before updating fixtures. Run both examples from the unpacked archive as a packaging check.
+
+## Inspect individual decisions
+
+Run `cargo test --locked --release --test verification -- --nocapture --test-threads=1` to print each fixture ID, expected result, observed result and elapsed nanoseconds. The NIST timer covers hex decoding of the input fields, key import and verification. The dual policy timer covers policy construction and verification after decoding the payload and signatures. The harness checks typed results independently of the printed output. Use the benchmark for comparative timing.
