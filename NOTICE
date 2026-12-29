@@ -1,0 +1,6 @@
+PQBlocks Verify
+Copyright 2026 The PQBlocks Authors
+
+Licensed under the Apache License, Version 2.0.
+The NIST sample data is provided under the terms in tests/nist/NOTICE.md.
+See SOURCES.md for provider and interoperability test provenance.

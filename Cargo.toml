@@ -1,0 +1,23 @@
+[package]
+name = "pqblocks-verify"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+authors = ["PQBlocks <contact@pqblocks.org>"]
+description = "Verify pure ML-DSA signatures and detached Ed25519 plus ML-DSA DSSE releases with pinned keys"
+homepage = "https://pqblocks.org/"
+keywords = ["ml-dsa", "ed25519", "dsse", "post-quantum", "verification"]
+categories = ["cryptography", "authentication"]
+include = ["src/**", "tests/**", "benches/**", "examples/**", "*.md", "NOTICE", "LICENSE", "CITATION.cff", "Cargo.lock", "deny.toml"]
+
+[dependencies]
+ml-dsa = { version = "0.1.3", default-features = false, features = ["alloc"] }
+ed25519-dalek = { version = "3.0.0", default-features = false, features = ["fast"] }
+
+[dev-dependencies]
+hex = "0.4"
+serde_json = "1"
+
+[[bench]]
+name = "verify"
+harness = false
