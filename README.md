@@ -8,13 +8,15 @@ A Rust library for clients that verify raw ML-DSA signatures or require **both E
 
 Developer preview 0.1.0 · Apache-2.0 · Tested on Linux x86-64 with Rust 1.97.1
 
+[Crate](https://crates.io/crates/pqblocks-verify) · [API documentation](https://docs.rs/pqblocks-verify) · [Source](https://github.com/PQBlocks/pqblocks-verify)
+
 ## Installation
 
-Unpack the crate or use the source checkout. Point Cargo at its directory. This example assumes the crate sits beside your application.
+Add the crate to your Cargo.toml.
 
 ```toml
 [dependencies]
-pqblocks-verify = { path = "../pqblocks-verify" }
+pqblocks-verify = "0.1.0"
 ```
 
 ## Quickstart
