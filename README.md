@@ -1,6 +1,10 @@
 # PQBlocks Verify
 
-![Status](https://img.shields.io/badge/status-developer%20preview-475569) ![License](https://img.shields.io/badge/license-Apache--2.0-475569)
+[![crates.io](https://img.shields.io/crates/v/pqblocks-verify.svg)](https://crates.io/crates/pqblocks-verify)
+[![API docs](https://docs.rs/pqblocks-verify/badge.svg)](https://docs.rs/pqblocks-verify/)
+[![Rust checks](https://github.com/PQBlocks/pqblocks-verify/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/PQBlocks/pqblocks-verify/actions/workflows/ci.yml)
+[![License](https://img.shields.io/crates/l/pqblocks-verify.svg)](https://github.com/PQBlocks/pqblocks-verify/blob/main/LICENSE)
+[![Developer preview](https://img.shields.io/badge/status-developer%20preview-475569)](https://github.com/PQBlocks/pqblocks-verify/blob/main/VERIFICATION_REPORT.md)
 
 Maintained by [PQBlocks](https://pqblocks.org/).
 
